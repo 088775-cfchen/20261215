@@ -1,0 +1,313 @@
+/* 全域樣式設定：網頁全螢幕、禁止選取文字與手機預設觸控捲動 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #111827;
+  font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+  touch-action: none;
+}
+
+/* 3D 畫布全螢幕定位 */
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+/* 隱藏元素的共用類別 */
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  display: none !important;
+}
+
+/* 提示文字：電腦版預設在畫面下方中央 */
+#prompt-text {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fde047;
+  border: 2px solid #fde047;
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.25s ease;
+}
+
+/* 過關橫幅：位於畫面上方中央 */
+#clear-banner {
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  background: linear-gradient(135deg, #ec4899, #7c3aed);
+  color: #ffffff;
+  border: 3px solid #fdf4ff;
+  padding: 14px 34px;
+  border-radius: 16px;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.6);
+  transition: opacity 0.35s ease;
+}
+
+/* 進出商店的畫面變黑過場效果 */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.5s ease;
+}
+
+#fade-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 全螢幕 iframe 蓋在 3D 畫面上顯示 p5.js 遊戲 */
+#game-frame {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  z-index: 30;
+  display: none;
+  background: #000000;
+}
+
+#game-frame.visible {
+  display: block;
+}
+
+/* 書店數學測驗全螢幕互動視窗 */
+#bookstore-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(15, 23, 42, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.bookstore-card {
+  width: 100%;
+  max-width: 480px;
+  background: #fffbeb;
+  border: 4px solid #d97706;
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  color: #1e293b;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.bookstore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.bookstore-header h2 {
+  font-size: 1.35rem;
+  color: #92400e;
+}
+
+#math-progress {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #f59e0b;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.bookstore-desc {
+  font-size: 0.98rem;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.math-question-box {
+  background: #1e293b;
+  color: #fde047;
+  font-size: 2.2rem;
+  font-weight: 900;
+  padding: 20px 16px;
+  border-radius: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.math-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#math-answer-input {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 1.25rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#math-answer-input:focus {
+  outline: none;
+  border-color: #d97706;
+}
+
+#math-submit-btn {
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: #d97706;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#math-submit-btn:active {
+  background: #b45309;
+}
+
+.math-feedback {
+  min-height: 28px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid #94a3b8;
+  color: #64748b;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* 手機觸控按鈕群組（電腦桌機預設隱藏） */
+#mobile-controls {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* 手機模式（螢幕寬度 <= 900px 或觸控裝置）調整版面 */
+@media (max-width: 900px), (pointer: coarse) {
+  #mobile-controls {
+    display: block;
+  }
+
+  /* 手機版提示文字改放畫面上方 */
+  #prompt-text {
+    bottom: auto;
+    top: 22px;
+    font-size: 1.05rem;
+    padding: 8px 22px;
+  }
+
+  #clear-banner {
+    top: 74px;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    width: max-content;
+    max-width: 92vw;
+  }
+}
+
+/* 手機左下角 ↑↓←→ 方向按鈕配置 */
+#dpad {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  background: rgba(30, 41, 59, 0.75);
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.ctrl-btn:active, .ctrl-btn.pressed {
+  background: rgba(250, 204, 21, 0.9);
+  color: #0f172a;
+  transform: scale(0.94);
+}
+
+/* 手機右下角圓形「E」按鈕 */
+.action-btn {
+  position: fixed;
+  right: 26px;
+  bottom: 32px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 3px solid #f472b6;
+  background: rgba(131, 24, 67, 0.85);
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 900;
+  pointer-events: auto;
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.55);
+}
+
+.action-btn:active, .action-btn.pressed {
+  background: #ec4899;
+  transform: scale(0.92);
+}

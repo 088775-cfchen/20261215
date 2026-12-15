@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 小鎮街區：電玩店與數學書店冒險</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- 使用 importmap 指定本地端的 lib/three.module.js，不依賴外部 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 小鎮渲染畫布容器 -->
+  <div id="canvas-container"></div>
+
+  <!-- 過關橫幅：位於畫面上方中央 -->
+  <div id="clear-banner" class="hidden">闖關完成！得分 0 / 3</div>
+
+  <!-- 互動提示文字：電腦版在畫面下方中央，手機版在畫面上方 -->
+  <div id="prompt-text" class="hidden">按 E 開門</div>
+
+  <!-- 進店與出店時的黑屏過場遮罩 -->
+  <div id="fade-overlay"></div>
+
+  <!-- 全螢幕內嵌 p5.js 電玩店闖關遊戲視窗 -->
+  <iframe id="game-frame" src="" title="電玩店闖關遊戲"></iframe>
+
+  <!-- 書店數學題互動測驗介面（進入書店後顯示） -->
+  <div id="bookstore-modal" class="hidden">
+    <div class="bookstore-card">
+      <div class="bookstore-header">
+        <h2>📚 智慧書店｜加減乘除挑戰</h2>
+        <span id="math-progress">第 1 / 3 題</span>
+      </div>
+      <p class="bookstore-desc">答對 3 題加減乘除數學題，即可完成書店挑戰並回到小鎮！</p>
+      <div id="math-question" class="math-question-box">12 + 8 = ?</div>
+      <div class="math-input-row">
+        <input type="number" id="math-answer-input" placeholder="請輸入數字答案" autocomplete="off" />
+        <button id="math-submit-btn" type="button">送出答案</button>
+      </div>
+      <div id="math-feedback" class="math-feedback"></div>
+      <button id="bookstore-exit-btn" type="button" class="secondary-btn">暫時離開書店</button>
+    </div>
+  </div>
+
+  <!-- 手機版虛擬控制器（左下角方向鍵、右下角圓形 E 按鈕） -->
+  <div id="mobile-controls">
+    <div id="dpad">
+      <button id="btn-up" class="ctrl-btn" aria-label="前進">↑</button>
+      <div class="dpad-row">
+        <button id="btn-left" class="ctrl-btn" aria-label="左轉">←</button>
+        <button id="btn-down" class="ctrl-btn" aria-label="後退">↓</button>
+        <button id="btn-right" class="ctrl-btn" aria-label="右轉">→</button>
+      </div>
+    </div>
+    <button id="btn-action" class="action-btn" aria-label="開門">E</button>
+  </div>
+
+  <!-- 載入 3D 小鎮主程式 -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
